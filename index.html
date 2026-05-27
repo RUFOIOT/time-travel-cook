@@ -719,15 +719,13 @@ let state = {
   currentRecipes: [],
   activeRecipe: null,
   currentStep: 0,
-  passport: JSON.parse(localStorage.getItem("ttc_passport") || JSON.stringify({
-    completed: [], eras: new Set(), characters: new Set(), stamps: new Set()
-  }))
+  passport: JSON.parse(localStorage.getItem("ttc_passport") || '{"completed":[],"eras":[],"characters":[],"stamps":[]}')
 };
 
 // Restore Sets from arrays (JSON doesn't preserve Sets)
-state.passport.eras       = new Set(state.passport.eras       || []);
-state.passport.characters = new Set(state.passport.characters || []);
-state.passport.stamps     = new Set(state.passport.stamps     || []);
+state.passport.eras       = new Set(Array.isArray(state.passport.eras)       ? state.passport.eras       : []);
+state.passport.characters = new Set(Array.isArray(state.passport.characters) ? state.passport.characters : []);
+state.passport.stamps     = new Set(Array.isArray(state.passport.stamps)     ? state.passport.stamps     : []);
 
 // ═══════════════════════════════════════════════════
 // STARFIELD
